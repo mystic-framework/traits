@@ -32,7 +32,7 @@ using mystic::traits::FalseType;
 using mystic::traits::IntegralConstant;
 using mystic::traits::TrueType;
 
-TEST_CASE("IntegralConstant stores its value", "[traits][integral_constant]") {
+TEST_CASE("IntegralConstant stores its value", "[mystic][traits][integral_constant]") {
   STATIC_REQUIRE(IntegralConstant<int, 42>::Value == 42);
   STATIC_REQUIRE(IntegralConstant<int, 0>::Value == 0);
   STATIC_REQUIRE(IntegralConstant<int, -7>::Value == -7);
@@ -44,7 +44,7 @@ TEST_CASE("IntegralConstant stores its value", "[traits][integral_constant]") {
   STATIC_REQUIRE(IntegralConstant<unsigned long long, kMax>::Value == kMax);
 }
 
-TEST_CASE("IntegralConstant exposes its member types", "[traits][integral_constant]") {
+TEST_CASE("IntegralConstant exposes its member types", "[mystic][traits][integral_constant]") {
   using Constant = IntegralConstant<short, 3>;  // NOLINT
 
   STATIC_REQUIRE(std::is_same_v<Constant::ValueType, short>);
@@ -52,7 +52,7 @@ TEST_CASE("IntegralConstant exposes its member types", "[traits][integral_consta
   STATIC_REQUIRE(std::is_same_v<decltype(Constant::Value), const short>);
 }
 
-TEST_CASE("IntegralConstant converts and is callable", "[traits][integral_constant]") {
+TEST_CASE("IntegralConstant converts and is callable", "[mystic][traits][integral_constant]") {
   constexpr IntegralConstant<int, 5> kFive{};
 
   STATIC_REQUIRE(static_cast<int>(kFive) == 5);
@@ -69,7 +69,7 @@ TEST_CASE("IntegralConstant converts and is callable", "[traits][integral_consta
   REQUIRE(five() == 5);
 }
 
-TEST_CASE("IntegralConstant works in constant expressions", "[traits][integral_constant]") {
+TEST_CASE("IntegralConstant works in constant expressions", "[mystic][traits][integral_constant]") {
   constexpr IntegralConstant<int, 4> kFour{};
 
   int buffer[kFour()] = {};  // NOLINT
@@ -77,7 +77,7 @@ TEST_CASE("IntegralConstant works in constant expressions", "[traits][integral_c
   STATIC_REQUIRE(IntegralConstant<int, kFour>::Value == 4);
 }
 
-TEST_CASE("IntegralConstant is an empty, trivial type", "[traits][integral_constant]") {
+TEST_CASE("IntegralConstant is an empty, trivial type", "[mystic][traits][integral_constant]") {
   using Constant = IntegralConstant<int, 1>;
 
   STATIC_REQUIRE(std::is_empty_v<Constant>);
@@ -85,12 +85,12 @@ TEST_CASE("IntegralConstant is an empty, trivial type", "[traits][integral_const
   STATIC_REQUIRE(std::is_trivially_default_constructible_v<Constant>);
 }
 
-TEST_CASE("BoolConstant is an alias of IntegralConstant", "[traits][integral_constant]") {
+TEST_CASE("BoolConstant is an alias of IntegralConstant", "[mystic][traits][integral_constant]") {
   STATIC_REQUIRE(std::is_same_v<BoolConstant<true>, IntegralConstant<bool, true>>);
   STATIC_REQUIRE(std::is_same_v<BoolConstant<false>, IntegralConstant<bool, false>>);
 }
 
-TEST_CASE("TrueType and FalseType hold boolean values", "[traits][integral_constant]") {
+TEST_CASE("TrueType and FalseType hold boolean values", "[mystic][traits][integral_constant]") {
   STATIC_REQUIRE(TrueType::Value);
   STATIC_REQUIRE_FALSE(FalseType::Value);
   STATIC_REQUIRE(TrueType{}());

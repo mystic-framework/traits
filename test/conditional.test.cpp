@@ -42,38 +42,38 @@ constexpr bool kMatchesAlias =
 
 }  // namespace
 
-TEST_CASE("Conditional selects a type", "[traits][conditional]") {
+TEST_CASE("Conditional selects a type", "[mystic][traits][conditional]") {
   STATIC_REQUIRE(std::is_same_v<Conditional<true, int, double>::Type, int>);
   STATIC_REQUIRE(std::is_same_v<Conditional<false, int, double>::Type, double>);
 }
 
-TEST_CASE("Conditional preserves the selected type exactly", "[traits][conditional]") {
+TEST_CASE("Conditional preserves the selected type exactly", "[mystic][traits][conditional]") {
   STATIC_REQUIRE(std::is_same_v<ConditionalT<true, const int, int>, const int>);
   STATIC_REQUIRE(std::is_same_v<ConditionalT<false, int, volatile int>, volatile int>);
   STATIC_REQUIRE(std::is_same_v<ConditionalT<true, int&, int>, int&>);
   STATIC_REQUIRE(std::is_same_v<ConditionalT<false, int, int&&>, int&&>);
   STATIC_REQUIRE(std::is_same_v<ConditionalT<true, int*, int>, int*>);
-  STATIC_REQUIRE(std::is_same_v<ConditionalT<false, int, int[3]>, int[3]>);
+  STATIC_REQUIRE(std::is_same_v<ConditionalT<false, int, int[3]>, int[3]>);  // NOLINT
   STATIC_REQUIRE(std::is_same_v<ConditionalT<true, int(char), int>, int(char)>);
   STATIC_REQUIRE(std::is_same_v<ConditionalT<false, int, void>, void>);
 }
 
-TEST_CASE("Conditional with identical types", "[traits][conditional]") {
+TEST_CASE("Conditional with identical types", "[mystic][traits][conditional]") {
   STATIC_REQUIRE(std::is_same_v<ConditionalT<true, int, int>, int>);
   STATIC_REQUIRE(std::is_same_v<ConditionalT<false, int, int>, int>);
 }
 
-TEST_CASE("ConditionalT matches Conditional::Type", "[traits][conditional]") {
+TEST_CASE("ConditionalT matches Conditional::Type", "[mystic][traits][conditional]") {
   STATIC_REQUIRE(kMatchesAlias<true, char, long>);
   STATIC_REQUIRE(kMatchesAlias<false, char, long>);
 }
 
-TEST_CASE("ConditionalT works with computed conditions", "[traits][conditional]") {
+TEST_CASE("ConditionalT works with computed conditions", "[mystic][traits][conditional]") {
   STATIC_REQUIRE(std::is_same_v<Larger<char, int>, int>);
   STATIC_REQUIRE(std::is_same_v<Larger<double, char>, double>);
 }
 
-TEST_CASE("ConditionalT can be nested", "[traits][conditional]") {
+TEST_CASE("ConditionalT can be nested", "[mystic][traits][conditional]") {
   STATIC_REQUIRE(std::is_same_v<Pick<0>, char>);
   STATIC_REQUIRE(std::is_same_v<Pick<1>, int>);
   STATIC_REQUIRE(std::is_same_v<Pick<2>, double>);

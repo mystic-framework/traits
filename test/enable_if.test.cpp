@@ -53,35 +53,35 @@ concept CanTwice = requires(T value) { Twice(value); };
 
 }  // namespace
 
-TEST_CASE("EnableIf defines Type when the condition is true", "[traits][enable_if]") {
+TEST_CASE("EnableIf defines Type when the condition is true", "[mystic][traits][enable_if]") {
   STATIC_REQUIRE(std::is_same_v<EnableIf<true>::Type, void>);
   STATIC_REQUIRE(std::is_same_v<EnableIf<true, int>::Type, int>);
   STATIC_REQUIRE(std::is_same_v<EnableIf<true, const int>::Type, const int>);
   STATIC_REQUIRE(std::is_same_v<EnableIf<true, int&>::Type, int&>);
   STATIC_REQUIRE(std::is_same_v<EnableIf<true, int&&>::Type, int&&>);
   STATIC_REQUIRE(std::is_same_v<EnableIf<true, int*>::Type, int*>);
-  STATIC_REQUIRE(std::is_same_v<EnableIf<true, int[3]>::Type, int[3]>);
+  STATIC_REQUIRE(std::is_same_v<EnableIf<true, int[3]>::Type, int[3]>);  // NOLINT
 }
 
-TEST_CASE("EnableIf has no Type when the condition is false", "[traits][enable_if]") {
+TEST_CASE("EnableIf has no Type when the condition is false", "[mystic][traits][enable_if]") {
   STATIC_REQUIRE(HasType<EnableIf<true, int>>);
   STATIC_REQUIRE_FALSE(HasType<EnableIf<false>>);
   STATIC_REQUIRE_FALSE(HasType<EnableIf<false, int>>);
 }
 
-TEST_CASE("EnableIfT aliases the enabled type", "[traits][enable_if]") {
+TEST_CASE("EnableIfT aliases the enabled type", "[mystic][traits][enable_if]") {
   STATIC_REQUIRE(std::is_same_v<EnableIfT<true>, void>);
   STATIC_REQUIRE(std::is_same_v<EnableIfT<true, int>, int>);
   STATIC_REQUIRE(std::is_same_v<EnableIfT<true, const int&>, const int&>);
 }
 
-TEST_CASE("EnableIfT selects between overloads", "[traits][enable_if]") {
+TEST_CASE("EnableIfT selects between overloads", "[mystic][traits][enable_if]") {
   STATIC_REQUIRE(Classify(1) == 1);
   STATIC_REQUIRE(Classify('a') == 1);
   STATIC_REQUIRE(Classify(1.5) == 2);
 }
 
-TEST_CASE("EnableIfT removes a function from overload resolution", "[traits][enable_if]") {
+TEST_CASE("EnableIfT removes a function from overload resolution", "[mystic][traits][enable_if]") {
   STATIC_REQUIRE(CanTwice<int>);
   STATIC_REQUIRE_FALSE(CanTwice<double>);
   REQUIRE(Twice(21) == 42);
