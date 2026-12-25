@@ -65,10 +65,10 @@ TEST_CASE("IsCv is false for references", "[mystic][traits][is_cv]") {
 }
 
 TEST_CASE("IsCv is true for arrays of cv-qualified elements", "[mystic][traits][is_cv]") {
-  STATIC_REQUIRE(IsCvV<const int[3]>);
-  STATIC_REQUIRE(IsCvV<volatile int[]>);
-  STATIC_REQUIRE(IsCvV<const volatile int[2][3]>);
-  STATIC_REQUIRE_FALSE(IsCvV<int[3]>);
+  STATIC_REQUIRE(IsCvV<const int[3]>);              // NOLINT
+  STATIC_REQUIRE(IsCvV<volatile int[]>);            // NOLINT
+  STATIC_REQUIRE(IsCvV<const volatile int[2][3]>);  // NOLINT
+  STATIC_REQUIRE_FALSE(IsCvV<int[3]>);              // NOLINT
 }
 
 TEST_CASE("IsCv is false for function types", "[mystic][traits][is_cv]") {
