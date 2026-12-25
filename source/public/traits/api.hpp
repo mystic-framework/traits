@@ -34,4 +34,12 @@
 #  define MYSTIC_TRAITS_API __attribute__((visibility("default")))
 #endif
 
+#if defined(_WIN32)
+#  define MYSTIC_TRAITS_TYPE_VISIBILITY
+#elif defined(__clang__)
+#  define MYSTIC_TRAITS_TYPE_VISIBILITY __attribute__((type_visibility("default")))
+#else
+#  define MYSTIC_TRAITS_TYPE_VISIBILITY __attribute__((visibility("default")))
+#endif
+
 #endif  // MYSTIC_TRAITS_PUBLIC_TRAITS_API_HPP_
