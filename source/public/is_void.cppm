@@ -34,7 +34,7 @@ namespace detail {
 
 /// @brief Helper for IsVoid.
 /// @tparam T The type to check.
-export template <typename T>
+template <typename T>
 struct MYSTIC_TRAITS_TYPE_VISIBILITY IsVoidImpl : FalseType {};
 
 /// @brief Specialization of IsVoidImpl for void type.
