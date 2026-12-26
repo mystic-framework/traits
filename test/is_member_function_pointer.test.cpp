@@ -31,25 +31,25 @@ using mystic::traits::IsMemberFunctionPointerV;
 namespace {
 
 struct Widget {
-  void foo();
-  int bar(double) const;
-  void baz() &;
-  void qux() && noexcept;
+  void Foo();
+  int Bar(double) const;
+  void Baz() &;
+  void Qux() && noexcept;
   int field;
 };
 
 struct Incomplete;
 
-void free_func();
+void FreeFunc();
 
 }  // namespace
 
 TEST_CASE("IsMemberFunctionPointer returns true for member function pointers",
           "[mystic][traits][is_member_function_pointer]") {
-  STATIC_REQUIRE(IsMemberFunctionPointerV<decltype(&Widget::foo)>);
-  STATIC_REQUIRE(IsMemberFunctionPointerV<decltype(&Widget::bar)>);
-  STATIC_REQUIRE(IsMemberFunctionPointerV<decltype(&Widget::baz)>);
-  STATIC_REQUIRE(IsMemberFunctionPointerV<decltype(&Widget::qux)>);
+  STATIC_REQUIRE(IsMemberFunctionPointerV<decltype(&Widget::Foo)>);
+  STATIC_REQUIRE(IsMemberFunctionPointerV<decltype(&Widget::Bar)>);
+  STATIC_REQUIRE(IsMemberFunctionPointerV<decltype(&Widget::Baz)>);
+  STATIC_REQUIRE(IsMemberFunctionPointerV<decltype(&Widget::Qux)>);
   STATIC_REQUIRE(IsMemberFunctionPointerV<void (Widget::*)()>);
   STATIC_REQUIRE(IsMemberFunctionPointerV<int (Widget::*)(double) const>);
   STATIC_REQUIRE(IsMemberFunctionPointerV<void (Widget::*)() &>);
@@ -72,7 +72,7 @@ TEST_CASE("IsMemberFunctionPointer returns false for non-member-function pointer
   STATIC_REQUIRE(!IsMemberFunctionPointerV<const int Widget::*>);
   STATIC_REQUIRE(!IsMemberFunctionPointerV<int Incomplete::*>);
   STATIC_REQUIRE(!IsMemberFunctionPointerV<void()>);
-  STATIC_REQUIRE(!IsMemberFunctionPointerV<decltype(free_func)>);
+  STATIC_REQUIRE(!IsMemberFunctionPointerV<decltype(FreeFunc)>);
   STATIC_REQUIRE(!IsMemberFunctionPointerV<void (*)()>);
   STATIC_REQUIRE(!IsMemberFunctionPointerV<int>);
   STATIC_REQUIRE(!IsMemberFunctionPointerV<const volatile int>);

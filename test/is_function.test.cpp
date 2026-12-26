@@ -32,17 +32,17 @@ struct Widget {};
 
 struct Incomplete;
 
-void free_func();
-int add_func(int, int);
-int noexcept_func(double) noexcept;
-void varargs_func(int, ...) noexcept;
+void FreeFunc();
+int AddFunc(int, int);
+int NoexceptFunc(double) noexcept;
+void VargsFunc(int, ...) noexcept;
 
 struct Callable {
   void operator()() const;
-  void member_func();
-  void const_member_func() const;
-  void ref_member_func() &;
-  void rref_member_func() && noexcept;
+  void MemberFunc();
+  void ConstMemberFunc() const;
+  void RefMemberFunc() &;
+  void RRefMemberFunc() && noexcept;
 };
 
 }  // namespace
@@ -52,10 +52,10 @@ TEST_CASE("IsFunction returns true for function types", "[mystic][traits][is_fun
   STATIC_REQUIRE(IsFunctionV<int(int, int)>);
   STATIC_REQUIRE(IsFunctionV<int(double) noexcept>);
   STATIC_REQUIRE(IsFunctionV<void(int, ...) noexcept>);
-  STATIC_REQUIRE(IsFunctionV<decltype(free_func)>);
-  STATIC_REQUIRE(IsFunctionV<decltype(add_func)>);
-  STATIC_REQUIRE(IsFunctionV<decltype(noexcept_func)>);
-  STATIC_REQUIRE(IsFunctionV<decltype(varargs_func)>);
+  STATIC_REQUIRE(IsFunctionV<decltype(FreeFunc)>);
+  STATIC_REQUIRE(IsFunctionV<decltype(AddFunc)>);
+  STATIC_REQUIRE(IsFunctionV<decltype(NoexceptFunc)>);
+  STATIC_REQUIRE(IsFunctionV<decltype(VargsFunc)>);
 }
 
 TEST_CASE("IsFunction returns false for non-function types", "[mystic][traits][is_function]") {
