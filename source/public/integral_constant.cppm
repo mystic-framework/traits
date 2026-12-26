@@ -40,7 +40,7 @@ struct MYSTIC_TRAITS_TYPE_VISIBILITY IntegralConstant {
 
   /// @brief Implicit conversion operator to the underlying value type.
   /// @return The value of the constant.
-  // NOLINTNEXTLINE(google-explicit-constructor)
+  // NOLINTNEXTLINE(google-explicit-constructor,misc-explicit-constructor)
   constexpr operator ValueType() const noexcept { return Value; }
 
   /// @brief Function call operator to return the value of the constant.
