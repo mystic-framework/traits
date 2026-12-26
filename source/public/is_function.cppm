@@ -31,7 +31,7 @@ import mystic.traits.is_reference;
 
 namespace mystic::traits {
 
-/// @brief Type trait to check if a type is an function type.
+/// @brief Type trait to check if a type is a function type.
 /// @tparam T The type to check.
 export template <typename T>
 struct MYSTIC_TRAITS_TYPE_VISIBILITY IsFunction
