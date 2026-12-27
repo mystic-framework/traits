@@ -38,7 +38,7 @@ struct MYSTIC_TRAITS_TYPE_VISIBILITY Conjunction : TrueType {};
 
 template <typename First, typename... Rest>
 struct MYSTIC_TRAITS_TYPE_VISIBILITY Conjunction<First, Rest...>
-    : Conditional<bool(First::Value), Conjunction<Rest...>, FalseType>::Type {};
+    : ConditionalT<bool(First::Value), Conjunction<Rest...>, FalseType> {};
 
 /// @brief Value alias for Conjunction.
 /// @tparam Traits The type traits to evaluate.
