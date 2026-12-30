@@ -35,11 +35,11 @@ namespace detail {
 /// @brief Helper for IsVoid.
 /// @tparam T The type to check.
 template <typename T>
-struct MYSTIC_TRAITS_TYPE_VISIBILITY IsVoidImpl : FalseType {};
+struct IsVoidImpl : FalseType {};
 
 /// @brief Specialization of IsVoidImpl for void type.
 template <>
-struct MYSTIC_TRAITS_TYPE_VISIBILITY IsVoidImpl<void> : TrueType {};
+struct IsVoidImpl<void> : TrueType {};
 
 }  // namespace detail
 

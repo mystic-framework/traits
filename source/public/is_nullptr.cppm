@@ -35,11 +35,11 @@ namespace detail {
 /// @brief Helper for IsNullptr.
 /// @tparam T The type to check.
 template <typename T>
-struct MYSTIC_TRAITS_TYPE_VISIBILITY IsNullptrImpl : FalseType {};
+struct IsNullptrImpl : FalseType {};
 
 /// @brief Specialization of IsNullptrImpl for nullptr type.
 template <>
-struct MYSTIC_TRAITS_TYPE_VISIBILITY IsNullptrImpl<decltype(nullptr)> : TrueType {};
+struct IsNullptrImpl<decltype(nullptr)> : TrueType {};
 
 }  // namespace detail
 

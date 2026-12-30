@@ -35,7 +35,7 @@ namespace detail {
 /// @tparam T The type to remove pointer from.
 /// @tparam U The type after removing cv-qualifiers from T.
 template <typename T, typename U>
-struct MYSTIC_TRAITS_TYPE_VISIBILITY RemovePointerImpl {
+struct RemovePointerImpl {
   using Type = T;
 };
 
@@ -43,7 +43,7 @@ struct MYSTIC_TRAITS_TYPE_VISIBILITY RemovePointerImpl {
 /// @tparam T The type to remove pointer from.
 /// @tparam U The type after removing cv-qualifiers from T.
 template <typename T, typename U>
-struct MYSTIC_TRAITS_TYPE_VISIBILITY RemovePointerImpl<T, U*> {
+struct RemovePointerImpl<T, U*> {
   using Type = U;
 };
 

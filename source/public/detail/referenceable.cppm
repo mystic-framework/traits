@@ -19,10 +19,6 @@
 /// @license Apache-2.0
 /// ------------------------------------------------------------------------------------------------
 
-module;
-
-#include "traits/api.hpp"
-
 export module mystic.traits.detail.referenceable;
 
 import mystic.traits.integral_constant;
@@ -33,12 +29,12 @@ namespace mystic::traits::detail {
 /// @brief Helper struct to determine if a type is referenceable.
 /// @tparam T The type to check.
 export template <typename T, typename = void>
-struct MYSTIC_TRAITS_TYPE_VISIBILITY Referenceable : FalseType {};
+struct Referenceable : FalseType {};
 
 /// @brief Specialization for types that can be bound to a reference.
 /// @tparam T The type to check.
 template <typename T>
-struct MYSTIC_TRAITS_TYPE_VISIBILITY Referenceable<T, VoidT<T&>> : TrueType {};
+struct Referenceable<T, VoidT<T&>> : TrueType {};
 
 /// @brief Value alias for Referenceable.
 /// @tparam T The type to check.

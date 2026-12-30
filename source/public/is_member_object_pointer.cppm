@@ -37,14 +37,13 @@ namespace detail {
 /// @brief Helper for IsMemberObjectPointer.
 /// @tparam T The type to check.
 template <typename T>
-struct MYSTIC_TRAITS_TYPE_VISIBILITY IsMemberObjectPointerImpl : FalseType {};
+struct IsMemberObjectPointerImpl : FalseType {};
 
 /// @brief Specialization of IsMemberObjectPointerImpl for member object pointer type.
 /// @tparam T The member object type.
 /// @tparam U The class/struct type.
 template <typename T, typename U>
-struct MYSTIC_TRAITS_TYPE_VISIBILITY
-    IsMemberObjectPointerImpl<T U::*> : BoolConstant<!IsFunctionV<T>> {};
+struct IsMemberObjectPointerImpl<T U::*> : BoolConstant<!IsFunctionV<T>> {};
 
 }  // namespace detail
 

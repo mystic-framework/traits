@@ -35,12 +35,12 @@ namespace detail {
 /// @brief Helper for IsIntegral.
 /// @tparam T The type to check.
 template <typename T>
-struct MYSTIC_TRAITS_TYPE_VISIBILITY IsIntegralImpl : FalseType {};
+struct IsIntegralImpl : FalseType {};
 
 /// --- Specialization of IsIntegralImpl for integral types ---
 #define MYSTIC_DEFINE_FOR_TYPE(type) \
   template <>                        \
-  struct MYSTIC_TRAITS_TYPE_VISIBILITY IsIntegralImpl<type> : TrueType {};
+  struct IsIntegralImpl<type> : TrueType {};
 
 MYSTIC_DEFINE_FOR_TYPE(bool)
 MYSTIC_DEFINE_FOR_TYPE(char)

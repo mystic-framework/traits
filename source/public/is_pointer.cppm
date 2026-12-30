@@ -35,11 +35,11 @@ namespace detail {
 /// @brief Helper for IsPointer.
 /// @tparam T The type to check.
 template <typename T>
-struct MYSTIC_TRAITS_TYPE_VISIBILITY IsPointerImpl : FalseType {};
+struct IsPointerImpl : FalseType {};
 
 /// @brief Specialization of IsPointerImpl for pointer type.
 template <typename T>
-struct MYSTIC_TRAITS_TYPE_VISIBILITY IsPointerImpl<T*> : TrueType {};
+struct IsPointerImpl<T*> : TrueType {};
 
 }  // namespace detail
 

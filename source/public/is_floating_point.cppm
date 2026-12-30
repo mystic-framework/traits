@@ -36,12 +36,12 @@ namespace detail {
 /// @brief Helper for IsFloatingPoint.
 /// @tparam T The type to check.
 template <typename T>
-struct MYSTIC_TRAITS_TYPE_VISIBILITY IsFloatingPointImpl : FalseType {};
+struct IsFloatingPointImpl : FalseType {};
 
 /// --- Specialization of IsFloatingPointImpl for floating point types ---
 #define MYSTIC_DEFINE_FOR_TYPE(type) \
   template <>                        \
-  struct MYSTIC_TRAITS_TYPE_VISIBILITY IsFloatingPointImpl<type> : TrueType {};
+  struct IsFloatingPointImpl<type> : TrueType {};
 
 MYSTIC_DEFINE_FOR_TYPE(float)
 MYSTIC_DEFINE_FOR_TYPE(double)

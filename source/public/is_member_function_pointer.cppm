@@ -37,13 +37,13 @@ namespace detail {
 /// @brief Helper for IsMemberFunctionPointer.
 /// @tparam T The type to check.
 template <typename T>
-struct MYSTIC_TRAITS_TYPE_VISIBILITY IsMemberFunctionPointerImpl : FalseType {};
+struct IsMemberFunctionPointerImpl : FalseType {};
 
 /// @brief Specialization of IsMemberFunctionPointerImpl for member function pointer type.
 /// @tparam T The member function type.
 /// @tparam U The class/struct type.
 template <typename T, typename U>
-struct MYSTIC_TRAITS_TYPE_VISIBILITY IsMemberFunctionPointerImpl<T U::*> : IsFunction<T> {};
+struct IsMemberFunctionPointerImpl<T U::*> : IsFunction<T> {};
 
 }  // namespace detail
 
