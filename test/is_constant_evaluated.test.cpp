@@ -57,7 +57,7 @@ TEST_CASE("IsConstantEvaluated returns true in constant expressions",
 
 TEST_CASE("IsConstantEvaluated returns false in runtime contexts",
           "[mystic][traits][is_constant_evaluated]") {
-  const int runtime_result = SelectValue(42, -1);
+  int runtime_result = SelectValue(42, -1);  // NOLINT
   REQUIRE(runtime_result == -1);
 
   bool called_at_runtime = false;
