@@ -25,7 +25,7 @@ import mystic.traits.add_rvalue_reference;
 
 namespace mystic::traits::detail {
 
-/// @brief Helper function to obtain a reference to a type without constructing it.
+/// @brief Function to obtain a reference to a type without constructing it.
 /// @tparam T The type to obtain a reference to.
 /// @return A reference to the type T.
 export template <typename T>
