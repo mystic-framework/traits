@@ -43,17 +43,17 @@ namespace detail {
 /// @tparam F The type to check for invocability.
 /// @tparam Args The argument types to check against.
 template <typename /* Enable */, typename R, typename F, typename... Args>
-struct MYSTIC_TRAITS_TYPE_VISIBILITY IsInvocableRImpl : FalseType {};
+struct IsInvocableRImpl : FalseType {};
 
 template <typename F, typename... Args>
-struct MYSTIC_TRAITS_TYPE_VISIBILITY IsInvocableRImpl<
+struct IsInvocableRImpl<
     VoidT<decltype(detail::DoInvoke(detail::Declval<F>(), detail::Declval<Args>()...))>,
     void,
     F,
     Args...> : TrueType {};
 
 template <typename R, typename F, typename... Args>
-struct MYSTIC_TRAITS_TYPE_VISIBILITY IsInvocableRImpl<
+struct IsInvocableRImpl<
     EnableIfT<!IsVoidV<R> && IsConvertibleV<decltype(detail::DoInvoke(detail::Declval<F>(),
                                                                       detail::Declval<Args>()...)),
                                             R>>,
