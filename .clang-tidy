@@ -75,6 +75,10 @@ CheckOptions:
   - key: cppcoreguidelines-special-member-functions.AllowMissingMoveFunctionsWhenCopyIsDeleted
     value: true
 
+  # --- Forwarding Function
+  - key: cppcoreguidelines-missing-std-forward.ForwardFunction
+  - value: '::mystic::traits::detail::Forward'
+
   # --- Short names that are normal in engine/math code ---
   - key: readability-identifier-length.IgnoredVariableNames
     value: '^(x|y|z|w|u|v|r|g|b|a|c|d|e|f|i|j|k|n|t|dt|id|os|fd|ch|ok)$'
